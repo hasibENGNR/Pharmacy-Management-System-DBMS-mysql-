@@ -1,0 +1,313 @@
+
+INSERT INTO Admin (Admin_id, Password, Name, Email, Ph_num, Salary, Nid, Address)
+VALUES 
+(1, 'admin1', 'Hasibur Rahman', 'hasibur@gmail.com', '01758791677', 35000.00, '199876543210', 'Mirpur, Dhaka'),
+
+(2, 'admin2', 'Rafat', 'rafat@gmail.com', '+880 1842-375122', 38000.00, '208765432198', 'ECB, Dhaka'),
+
+(3, 'admin3', 'Siam', 'siam@gmail.com', '+880 1842-375122', 40000.00, '217654321089', 'Badda, Dhaka'),
+
+(4, 'admin4', 'Prapty', 'prapty@gmail.com', '01900000000', 45000.00, '217654321089', 'Rohingga_polli, Dhaka');
+
+
+
+INSERT INTO Box (Batch_name, Manfac_date, Exp_date, Number_of_strip, Number_of_unit_in_strip, Unit_price, Status, Storage_location)
+VALUES
+('SECLO-2025A', '2025-01-10', '2027-01-09', 10, 10, 2.50, 'Available', 'Shelf-A1'),
+('METRIL-2024B', '2024-07-15', '2026-07-14', 10, 10, 5.00, 'Available', 'Shelf-B3'),
+('RENOVA-2025C', '2025-03-20', '2027-03-19', 12, 10, 3.20, 'Available', 'Shelf-C2'),
+('OMEP-2023D', '2023-12-05', '2025-12-04', 5, 10, 6.00, 'Expired', 'Shelf-D1'),
+('AZIT-2025E', '2025-04-18', '2027-04-17', 15, 10, 4.75, 'Available', 'Shelf-A3'),
+('NAPA-2025F', '2025-02-11', '2027-02-10', 10, 10, 2.40, 'Available', 'Shelf-A2'),
+('ACE-2024G', '2024-08-09', '2026-08-08', 8, 10, 3.10, 'Available', 'Shelf-B2'),
+('NAPA_EXTEND-2024H', '2024-09-25', '2026-09-24', 8, 10, 2.80, 'Available', 'Shelf-C1'),
+('MAXPRO-2025I', '2025-01-05', '2027-01-04', 10, 10, 5.60, 'Available', 'Shelf-B4'),
+('AMILINE-2024J', '2024-11-20', '2026-11-19', 5, 10, 2.90, 'Available', 'Shelf-D2'),
+('DOXIN-2025K', '2025-02-12', '2027-02-11', 5, 10, 6.50, 'Available', 'Shelf-E1'),
+('DESLOR-2024L', '2024-10-15', '2026-10-14', 12, 10, 4.10, 'Available', 'Shelf-C4'),
+('FLUC-2024M', '2024-08-22', '2026-08-21', 5, 10, 3.80, 'Available', 'Shelf-B1'),
+('DOXY-2025N', '2025-03-13', '2027-03-12', 10, 10, 5.20, 'Available', 'Shelf-D3'),
+('ZINC-2025O', '2025-04-30', '2027-04-29', 15, 10, 2.60, 'Available', 'Shelf-E3'),
+('ORS-2025P', '2025-05-21', '2027-05-20', 50, 10, 1.80, 'Available', 'Shelf-A4'),
+('CALBO_D-2024Q', '2024-06-10', '2026-06-09', 20, 10, 3.50, 'Available', 'Shelf-B5'),
+('VITA-2024R', '2024-09-01', '2026-08-31', 15, 10, 2.90, 'Available', 'Shelf-C3'),
+('INSULIN-2025S', '2025-01-27', '2027-01-26', 5, 10, 3.75, 'Available', 'Shelf-D4'),
+('NORMANOL-2025T', '2025-02-14', '2027-02-13', 10, 10, 5.80, 'Available', 'Shelf-E2'),
+('MAXPRO-2025U', '2025-03-10', '2027-03-09', 5, 10, 6.30, 'Available', 'Shelf-F1'),
+('EMA-2024V', '2024-07-22', '2026-07-21', 5, 10, 4.25, 'Available', 'Shelf-F2'),
+('AMLA-2024W', '2024-10-05', '2026-10-04', 10, 10, 3.40, 'Available', 'Shelf-G1'),
+('MONT-2025X', '2025-01-17', '2027-01-16', 8, 10, 4.90, 'Available', 'Shelf-G2'),
+('AZI-2025Y', '2025-02-28', '2027-02-27', 5, 10, 4.75, 'Available', 'Shelf-G3'),
+('OMES-2025Z', '2025-03-25', '2027-03-24', 12, 10, 6.00, 'Available', 'Shelf-G4'),
+('CLAV-2025AA', '2025-04-02', '2027-04-01', 4, 10, 7.10, 'Available', 'Shelf-H1'),
+('DOMP-2024AB', '2024-05-30', '2026-05-29', 10, 10, 2.60, 'Available', 'Shelf-H2');
+
+
+INSERT INTO Branch (Branch_id, Branch_name, Ph_num, Address, Email, Number_of_Employee, Location_per_Br, Established_date, status, Open, Close, stock_quantity)
+VALUES
+(1, 'Saifurs Drug House - Badda', '01712345678', 'House 10, Road 5, Badda, Dhaka', 'badda@saifurs.com', 12, 'Dhaka North', '2015-03-12', 'Active', '08:00:00', '22:00:00', 5200),
+
+(2, 'Saifurs Drug House - Mirpur', '01823456789', 'Plot 15, Block C, Mirpur-10, Dhaka', 'mirpur@saifurs.com', 15, 'Dhaka North', '2016-07-20', 'Active', '08:00:00', '23:00:00', 6100),
+
+(3, 'Saifurs Drug House - Dhanmondi', '01934567890', 'Road 7A, Dhanmondi, Dhaka', 'dhanmondi@saifurs.com', 18, 'Dhaka South', '2017-02-10', 'Active', '09:00:00', '22:30:00', 4800),
+
+(4, 'Saifurs Drug House - Uttara', '01798765432', 'Sector 11, Road 2, Uttara, Dhaka', 'uttara@saifurs.com', 14, 'Dhaka North', '2018-09-15', 'Active', '08:00:00', '23:30:00', 6700),
+
+(5, 'Saifurs Drug House - Banani', '01687654321', 'House 55, Road 11, Banani, Dhaka', 'banani@saifurs.com', 10, 'Dhaka North', '2014-05-18', 'Active', '09:00:00', '22:00:00', 4500),
+
+(6, 'Saifurs Drug House - Kamalapur', '01756789012', '38 Agrabad Commercial Area, Dhaka', 'kamalapur@saifurs.com', 20, 'Kamalapur', '2016-01-25', 'Active', '09:00:00', '22:30:00', 8000),
+
+(7, 'Saifurs Drug House - Savar', '01967890123', 'Savar, Dhaka', 'savar@saifurs.com', 11, 'Aminbazar', '2019-06-05', 'Active', '08:30:00', '22:30:00', 5200),
+
+(8, 'Saifurs Drug House - ECB ', '01878901234', 'ECB, Dhaka', 'rajshahi@saifurs.com', 9, 'Dhaka', '2020-10-10', 'Active', '09:00:00', '22:00:00', 4700),
+
+(9, 'Saifurs Drug House - Gazipur', '01789012345', 'Kapasia, Gazipur', 'gazipur@saifurs.com', 13, 'Kapasia', '2018-08-01', 'Active', '08:00:00', '22:30:00', 5600);
+
+
+
+INSERT INTO Branch_Medicine_Stock (Branch_id, B_id, Quantity)
+VALUES
+(1, 1, 350),
+(1, 2, 280),
+(1, 3, 200),
+(1, 4, 120),
+(2, 5, 300),
+(2, 6, 420),
+(2, 7, 250),
+(2, 8, 190),
+(3, 9, 270),
+(3, 10, 310),
+(3, 11, 150),
+(3, 12, 180),
+(4, 13, 500),
+(4, 14, 340),
+(4, 15, 295),
+(5, 16, 410),
+(5, 17, 220),
+(5, 18, 150),
+(6, 19, 480),
+(6, 20, 360),
+(7, 21, 330),
+(7, 22, 280),
+(8, 23, 410),
+(8, 24, 210),
+(8, 25, 160),
+(9, 26, 300),
+(9, 27, 270),
+(9, 28, 190);
+
+
+
+INSERT INTO Products (Product_id, Products_name, description, Price, Barcode)
+VALUES
+(1, 'Sanitary Napkin', 'Daily hygiene product for women', 160, 'BARC1001'),
+(2, 'Toothpaste', 'Dental care paste for oral hygiene', 60, 'BARC1002'),
+(3, 'Aerosol Deodorant', 'Keeps body fresh and odor-free', 250, 'BARC1003'),
+(4, 'Shampoo', 'Hair cleansing shampoo', 500, 'BARC1004'),
+(5, 'Hand Wash', 'Kills germs and cleans hands', 100, 'BARC1005'),
+(6, 'Face Cream', 'Moisturizes and nourishes skin', 800, 'BARC1006'),
+(7, 'Body Lotion', 'Keeps skin soft and hydrated', 1200, 'BARC1007'),
+(8, 'Sanitary Wipes', 'Portable hygiene wipes', 250, 'BARC1008'),
+(9, 'Cotton Buds', 'For ear cleaning and cosmetic use', 20, 'BARC1009'),
+(10, 'Hair Oil', 'Nourishes scalp and hair', 360, 'BARC1010'),
+(11, 'Liquid Soap', 'Hand and body cleansing soap', 120, 'BARC1011'),
+(12, 'Toothbrush', 'Oral hygiene toothbrush', 30, 'BARC1012'),
+(13, 'Face Wash', 'Cleanses and refreshes face', 350, 'BARC1013'),
+(14, 'Nail Clipper', 'Personal grooming tool', 60, 'BARC1014'),
+(15, 'Hair Comb', 'For styling and grooming hair', 120, 'BARC1015'),
+(16, 'Sanitary Pads', 'Absorbent pads for women', 150, 'BARC1016'),
+(17, 'Mouthwash', 'Oral rinse for fresh breath', 200, 'BARC1017'),
+(18, 'Hand Sanitizer', 'Kills 99% germs instantly', 110, 'BARC1018'),
+(19, 'Shaving Gel', 'Smooth shaving and skin protection', 170, 'BARC1019'),
+(20, 'Hair Spray', 'Holds hair in place', 300, 'BARC1020');
+
+
+
+
+INSERT INTO Branch_Product_Stock (Branch_id, Product_id, Quantity)
+VALUES
+(1, 1, 150),
+(1, 2, 200),
+(1, 3, 180),
+(1, 4, 120),
+(2, 5, 300),
+(2, 6, 250),
+(2, 7, 220),
+(2, 8, 180),
+(3, 9, 270),
+(3, 10, 310),
+(3, 11, 150),
+(3, 12, 180),
+(4, 13, 500),
+(4, 14, 340),
+(4, 15, 295),
+(5, 16, 410),
+(5, 17, 220),
+(5, 18, 150),
+(6, 19, 480),
+(6, 20, 360);
+
+
+INSERT INTO Employee (Employee_id, Branch_id, Employee_name, Joining_date, Employee_NID, Bank_account_num, Dob, Role, Gender, Ph_num, Email, Address, Salary, Shift_timing, Status)
+VALUES
+(101, 1, 'Arif', '2023-01-15', '199012345678', '012345678901', '1990-05-12', 'Salesman', 'Male', '01712345678', 'arif@example.com', 'Badda, Dhaka', 20000.00, '08:00-16:00', 'Active'),
+(102, 1, 'Sadia', '2022-07-20', '199112345679', '012345678902', '1991-08-22', 'Manager', 'Female', '01898765432', 'sadia@example.com', 'Mirpur, Dhaka', 35000.00, '09:00-17:00', 'Active'),
+(103, 3, 'salman', '2021-03-10', '199212345680', '012345678903', '1992-12-01', 'Salesman', 'Male', '01987654321', 'salman@example.com', 'Dhanmondi, Dhaka', 22000.00, '10:00-18:00', 'Active'),
+(104, 1, 'Anika', '2023-02-12', '199312345681', '012345678904', '1993-03-15', 'Salesman', 'Female', '01723456789', 'anika@example.com', 'Badda, Dhaka', 21000.00, '08:00-16:00', 'Active'),
+(105, 2, 'Tanvir Ahmed', '2022-06-05', '199412345682', '012345678905', '1994-11-20', 'Salesman', 'Male', '01834567890', 'tanvir@example.com', 'Mirpur, Dhaka', 20000.00, '09:00-17:00', 'Active'),
+(106, 3, 'Rumana', '2021-05-18', '199512345683', '012345678906', '1995-06-30', 'Salesman', 'Female', '01945678901', 'rumana@example.com', 'Dhanmondi, Dhaka', 22000.00, '10:00-18:00', 'Active'),
+(107, 1, 'Shakib', '2023-03-10', '199612345684', '012345678907', '1996-07-25', 'Salesman', 'Male', '01734567890', 'shakib@example.com', 'Badda, Dhaka', 21000.00, '08:00-16:00', 'Active'),
+(108, 2, 'Farhana', '2022-08-15', '199712345685', '012345678908', '1997-02-18', 'Salesman', 'Female', '01856789012', 'farhana@example.com', 'Mirpur, Dhaka', 20000.00, '09:00-17:00', 'Active'),
+(109, 3, 'Jahid', '2021-09-12', '199812345686', '012345678909', '1998-09-05', 'Manager', 'Male', '01967890123', 'jahid@example.com', 'Dhanmondi, Dhaka', 36000.00, '10:00-18:00', 'Active'),
+(110, 1, 'Moushumi', '2023-01-20', '199912345687', '012345678910', '1999-12-22', 'Salesman', 'Female', '01745678901', 'moushumi@example.com', 'Badda, Dhaka', 21000.00, '08:00-16:00', 'Active');
+
+
+
+INSERT INTO Membership (Mem_id, Mem_type, status, join_date, Expiry_date, Discount_rate)
+VALUES
+(1, 'Silver', 'Active', '2023-01-10', '2024-12-31', 5.00),
+(2, 'Gold', 'Active', '2023-03-15', '2024-12-31', 10.00),
+(3, 'Platinum', 'Active', '2023-05-20', '2025-05-19', 15.00),
+(4, 'Silver', 'Active', '2022-08-01', '2023-07-31', 5.00),
+(5, 'Gold', 'Expired', '2021-09-12', '2022-09-11', 10.00),
+(6, 'Platinum', 'Active', '2023-02-25', '2025-02-24', 15.00),
+(7, 'Silver', 'Active', '2023-06-10', '2024-06-09', 5.00),
+(8, 'Gold', 'Active', '2022-11-18', '2023-11-17', 10.00),
+(9, 'Platinum', 'Active', '2023-01-30', '2025-01-29', 15.00),
+(10, 'Silver', 'Active', '2023-04-05', '2024-04-04', 5.00);
+
+
+
+INSERT INTO Customer (Cus_id, Mem_id, Cus_name, Dob, Gender, Ph_num, Email, Address, Registration_date, Last_Purchase_date, Total_purchase, Total_Point)
+VALUES
+(201, 1, 'Shamima ', '1995-06-12', 'Female', '01712345001', 'shamima@example.com', 'Badda, Dhaka', '2023-01-10', '2025-10-01', 1250.00, 120),
+(202, 2, 'Rony ', '1990-03-18', 'Male', '01823456002', 'rony@example.com', 'Mirpur, Dhaka', '2022-07-05', '2025-09-25', 2300.00, 200),
+(203, 3, 'Riyad', '1997-08-22', 'male', '01934567003', 'riyad@example.com', 'Dhanmondi, Dhaka', '2023-03-12', '2025-10-02', 950.00, 80),
+(204, 1, 'Tanvir', '1992-05-15', 'Male', '01745678004', 'tanvir@example.com', 'Uttara, Dhaka', '2022-11-18', '2025-09-30', 1800.00, 150),
+(205, 2, 'Rumi', '1994-12-30', 'Female', '01856789005', 'rumi@example.com', 'Banani, Dhaka', '2023-01-25', '2025-10-03', 1200.00, 100),
+(206, 3, 'Samia', '1989-11-05', 'FeMale', '01967890006', 'samia@example.com', 'Badda, Dhaka', '2021-08-10', '2025-09-28', 2500.00, 220),
+(207, 4, 'Faiza', '1996-02-18', 'Female', '01778901007', 'faiza@example.com', 'Mirpur, Dhaka', '2022-09-15', '2025-10-01', 1350.00, 110),
+(208, 5, 'Jahid', '1991-09-05', 'Male', '01889012008', 'jahid@example.com', 'Dhanmondi, Dhaka', '2021-10-20', '2025-09-29', 2900.00, 240),
+(209, 6, 'Manami', '1998-12-22', 'Female', '01990123009', 'manami@example.com', 'Badda, Dhaka', '2023-01-28', '2025-10-03', 1100.00, 90),
+(210, 7, 'Hamim', '1993-07-10', 'Male', '01701234010', 'hamim@example.com', 'Uttara, Dhaka', '2022-05-12', '2025-10-02', 2000.00, 180);
+
+
+
+INSERT INTO Buy (Buy_id, Employee_id, Item_id, Item_type, Cus_id, Purchase_date, Quantity)
+VALUES
+(1001, 1, 101, 'Medicine', 201, '2025-10-10', 2),
+(1002, 2, 102, 'Product', 202, '2025-10-11', 1),
+(1003, 1, 103, 'Medicine', 203, '2025-10-12', 3),
+(1004, 3, 104, 'Medicine', 204, '2025-10-12', 1),
+(1005, 2, 105, 'Product', 205, '2025-10-13', 2),
+(1006, 1, 106, 'Medicine', 206, '2025-10-13', 5),
+(1007, 3, 107, 'Product', 207, '2025-10-14', 1),
+(1008, 2, 108, 'Medicine', 208, '2025-10-14', 4),
+(1009, 1, 109, 'Product', 209, '2025-10-15', 2),
+(1010, 3, 110, 'Medicine', 210, '2025-10-15', 1);
+
+
+INSERT INTO Suppliers (Sup_Name, Ph_num, Email, License_num, Com_name, Office_address, Website, Bank_account, Last_payment, Total_payment)
+VALUES
+('Rashed', '01712345678', 'rashed@example.com', 'LIC12345', 'HealthCare Ltd.', 'Badda, Dhaka', 'www.healthcare.com', '012345678901', '2025-09-30', 500000.00),
+('Sadia', '01823456789', 'sadia@example.com', 'LIC23456', 'Square', 'Mirpur, Dhaka', 'www.square.com', '012345678902', '2025-10-01', 750000.00),
+('Rafiul', '01934567890', 'rafiul@example.com', 'LIC34567', 'Acme', 'Dhanmondi, Dhaka', 'www.acme.com', '012345678903', '2025-09-28', 300000.00),
+('Anika', '01745678901', 'anika@example.com', 'LIC45678', 'IbnSina', 'Uttara, Dhaka', 'www.ibnsina.com', '012345678904', '2025-10-02', 600000.00),
+('Tanvir', '01856789012', 'tanvir@example.com', 'LIC56789', 'Ziska', 'Banani, Dhaka', 'www.ziska.com', '012345678905', '2025-09-29', 400000.00),
+('Rumana', '01967890123', 'rumana@example.com', 'LIC67890', 'Rediant', 'Gulshan, Dhaka', 'www.rediant.com', '012345678906', '2025-10-01', 550000.00),
+('Shakib', '01778901234', 'shakib@example.com', 'LIC78901', 'HealthMart', 'Bashundhara, Dhaka', 'www.healthmart.com', '012345678907', '2025-09-30', 450000.00),
+('Farhana', '01889012345', 'farhana@example.com', 'LIC89012', 'Globe', 'Motijheel, Dhaka', 'www.globe.com', '012345678908', '2025-10-03', 700000.00),
+('Jahid', '01990123456', 'jahid@example.com', 'LIC90123', 'Addin', 'Shahbag, Dhaka', 'www.addin.com', '012345678909', '2025-09-28', 350000.00),
+('Rahman', '01701234567', 'rahman@example.com', 'LIC01234', 'Beximco', 'Dhanmondi, Dhaka', 'www.beximco.com', '012345678910', '2025-10-02', 650000.00);
+
+
+
+INSERT INTO Supplies (Sup_id, Product_id) VALUES
+(1, 1),
+(1, 2),
+(2, 3),
+(2, 4),
+(3, 5),
+(3, 6),
+(4, 7),
+(4, 8),
+(5, 9),
+(5, 10);
+
+
+
+INSERT INTO Medicine (Med_name, B_id, Generic_name, Brand_name, Category, Mg, prescription_required)
+VALUES
+('Paracetamol', 1, 'Paracetamol', 'Panadol', 'Analgesic', '500mg', 'No'),
+('Amoxicillin', 2, 'Amoxicillin', 'Amoxil', 'Antibiotic', '250mg', 'Yes'),
+('Ibuprofen', 3, 'Ibuprofen', 'Brufen', 'Analgesic', '400mg', 'No'),
+('Cough Syrup', 4, 'Dextromethorphan', 'Robitussin', 'Cough Suppressant', '10mg/5ml', 'No'),
+('Vitamin C', 5, 'Ascorbic Acid', 'Redoxon', 'Vitamin', '500mg', 'No'),
+('Aspirin', 6, 'Acetylsalicylic Acid', 'Disprin', 'Analgesic', '75mg', 'Yes'),
+('Antacid', 7, 'Calcium Carbonate', 'Tums', 'Antacid', '500mg', 'No'),
+('Antihistamine', 8, 'Cetirizine', 'Zyrtec', 'Antiallergic', '10mg', 'No'),
+('Multivitamin', 9, 'Multivitamin', 'Supradyn', 'Vitamin', '1 tablet', 'No'),
+('Calcium Tablet', 10, 'Calcium Carbonate', 'Caltrate', 'Supplement', '500mg', 'No'),
+('Metformin', 11, 'Metformin', 'Glucophage', 'Antidiabetic', '500mg', 'Yes'),
+('Omeprazole', 12, 'Omeprazole', 'Losec', 'Proton Pump Inhibitor', '20mg', 'Yes'),
+('Diclofenac', 13, 'Diclofenac', 'Voltaren', 'Anti-inflammatory', '50mg', 'No'),
+('Loratadine', 14, 'Loratadine', 'Claritin', 'Antiallergic', '10mg', 'No'),
+('Azithromycin', 15, 'Azithromycin', 'Zithromax', 'Antibiotic', '250mg', 'Yes'),
+('Salbutamol Inhaler', 16, 'Salbutamol', 'Ventolin', 'Bronchodilator', '100mcg', 'Yes'),
+('Levocetirizine', 17, 'Levocetirizine', 'Xyzal', 'Antiallergic', '5mg', 'No'),
+('Cetirizine', 18, 'Cetirizine', 'Zyrtec', 'Antiallergic', '10mg', 'No'),
+('Fexofenadine', 19, 'Fexofenadine', 'Allegra', 'Antiallergic', '180mg', 'No'),
+('Clotrimazole Cream', 20, 'Clotrimazole', 'Canesten', 'Antifungal', '1%', 'No');
+
+
+INSERT INTO Supplias (Medicine_Name, Sup_id) VALUES
+('Paracetamol', 1),
+('Amoxicillin', 1),
+('Ibuprofen', 2),
+('Cough Syrup', 2),
+('Vitamin C', 3),
+('Aspirin', 3),
+('Antacid', 4),
+('Antihistamine', 4),
+('Multivitamin', 5),
+('Calcium Tablet', 5),
+('Metformin', 1),
+('Omeprazole', 2),
+('Diclofenac', 3),
+('Loratadine', 4),
+('Azithromycin', 5),
+('Salbutamol Inhaler', 1),
+('Levocetirizine', 2),
+('Cetirizine', 3),
+('Fexofenadine', 4),
+('Clotrimazole Cream', 5);
+
+
+INSERT INTO Discount (Dis_id, Dis_name, Fixed_Amount, Buy_one_Get_one, Dis_Value, Applicable_on, Start_date, End_date, Minimum_purchase_amount, Status, Remarks)
+VALUES
+(1, 'New Year Discount', 50.00, FALSE, 10.00, 'All Products', '2025-12-25', '2026-01-05', 500.00, 'Active', 'Applicable on minimum purchase of 500'),
+(2, 'Vitamin C Promo', 0.00, TRUE, 0.00, 'Vitamin C', '2025-10-01', '2025-10-31', 0.00, 'Active', 'Buy one Vitamin C tablet get one free'),
+(3, 'Painkiller Offer', 0.00, FALSE, 5.00, 'Paracetamol, Ibuprofen', '2025-11-01', '2025-11-15', 200.00, 'Active', 'Discount of 5 on select painkillers'),
+(4, 'Antibiotic Savings', 100.00, FALSE, 0.00, 'Amoxicillin, Azithromycin', '2025-10-10', '2025-10-20', 1000.00, 'Active', 'Flat 100 Tk discount on antibiotics'),
+(5, 'Cough Syrup Offer', 0.00, TRUE, 0.00, 'Cough Syrup', '2025-09-15', '2025-09-30', 0.00, 'Inactive', 'BOGO offer on cough syrup'),
+(6, 'Supplement Week', 0.00, FALSE, 15.00, 'Multivitamin, Calcium Tablet', '2025-10-05', '2025-10-12', 300.00, 'Active', '15 Tk discount on select supplements'),
+(7, 'Anti-Allergy Discount', 20.00, FALSE, 0.00, 'Cetirizine, Loratadine', '2025-10-08', '2025-10-18', 100.00, 'Active', 'Flat 20 Tk discount on anti-allergy medicines'),
+(8, 'Omeprazole Special', 0.00, FALSE, 10.00, 'Omeprazole', '2025-10-12', '2025-10-22', 200.00, 'Active', '10 Tk off on Omeprazole'),
+(9, 'Metformin Offer', 0.00, TRUE, 0.00, 'Metformin', '2025-10-01', '2025-10-31', 0.00, 'Active', 'Buy one get one free on Metformin'),
+(10, 'General Discount', 30.00, FALSE, 0.00, 'All Products', '2025-10-01', '2025-12-31', 500.00, 'Active', 'Flat 30 Tk discount on all products above 500 Tk purchase');
+
+
+
+INSERT INTO Payment (Pay_id, Cus_id, Pay_date, Pay_amount, Pay_method, Transaction_id, Pay_status)
+VALUES
+(1, 201, '2025-10-01', 500.00, 'Cash', 'TXN1001', 'Completed'),
+(2, 202, '2025-10-02', 750.00, 'Credit Card', 'TXN1002', 'Completed'),
+(3, 203, '2025-10-02', 300.00, 'Bikash', 'TXN1003', 'Pending'),
+(4, 204, '2025-10-03', 150.00, 'Cash', 'TXN1004', 'Completed'),
+(5, 205, '2025-10-03', 450.00, 'Nagad', 'TXN1005', 'Completed'),
+(6, 206, '2025-10-04', 600.00, 'Rocket', 'TXN1006', 'Completed'),
+(7, 207, '2025-10-04', 200.00, 'Cash', 'TXN1007', 'Completed'),
+(8, 208, '2025-10-05', 350.00, 'Credit Card', 'TXN1008', 'Pending'),
+(9, 209, '2025-10-05', 400.00, 'Bikash', 'TXN1009', 'Completed'),
+(10, 210, '2025-10-06', 550.00, 'Cash', 'TXN1010', 'Completed');
+

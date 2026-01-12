@@ -1,0 +1,227 @@
+
+CREATE TABLE Branch (
+    Branch_id INT PRIMARY KEY,
+    Branch_name VARCHAR(100) NOT NULL,
+    Ph_num VARCHAR(20) NOT NULL,
+    Address VARCHAR(200) NOT NULL,
+    Email VARCHAR(100),
+    Number_of_Employee INT NOT NULL,
+    Location_per_Br VARCHAR(100) NOT NULL,
+    Established_date DATE,
+    status VARCHAR(20) DEFAULT 'Active' NOT NULL,
+    Open TIME NOT NULL,
+    Close TIME NOT NULL,
+    stock_quantity INT DEFAULT 0
+);
+
+CREATE TABLE Employee (
+    Employee_id INT PRIMARY KEY,
+    Branch_id INT,
+    Employee_name VARCHAR(100) NOT NULL,
+    Joining_date DATE NOT NULL,
+    Employee_NID VARCHAR(30) NOT NULL,
+    Bank_account_num VARCHAR(50) NOT NULL,
+    Dob DATE,
+    Role VARCHAR(50) NOT NULL,
+    Gender VARCHAR(10) NOT NULL,
+    Ph_num VARCHAR(20) NOT NULL,
+    Email VARCHAR(100) ,
+    Address VARCHAR(200) NOT NULL,
+    Salary DECIMAL(10,2),
+    Shift_timing VARCHAR(50) NOT NULL,
+    Status VARCHAR(30) NOT NULL,
+    FOREIGN KEY (Branch_id) REFERENCES Branch(Branch_id)
+);
+
+
+CREATE TABLE Admin (
+    Admin_id INT PRIMARY KEY,
+    Password VARCHAR(100) NOT NULL,
+    Name VARCHAR(100) NOT NULL,
+    Email VARCHAR(100) NOT NULL,
+    Ph_num VARCHAR(20) NOT NULL,
+    Salary DECIMAL(10,2) NOT NULL,
+    Nid VARCHAR(30) NOT NULL,
+    Address VARCHAR(200) NOT NULL
+);
+
+CREATE TABLE Membership (
+    Mem_id INT PRIMARY KEY,
+    Mem_type VARCHAR(50) NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    join_date DATE NOT NULL,
+    Expiry_date DATE NOT NULL,
+    Discount_rate DECIMAL(5,2)
+);
+
+CREATE TABLE Customer (
+    Cus_id INT PRIMARY KEY,
+    Mem_id INT, 
+    Cus_name VARCHAR(100) NOT NULL,
+    Dob DATE NOT NULL,
+    Gender VARCHAR(10) NOT NULL,
+    Ph_num VARCHAR(20) NOT NULL,
+    Email VARCHAR(100) NOT NULL,
+    Address VARCHAR(200) NOT NULL,
+    Registration_date DATE NOT NULL,
+    Last_Purchase_date DATE NOT NULL,
+    Total_purchase DECIMAL(10,2) NOT NULL,
+    Total_Point INT NOT NULL,
+    FOREIGN KEY (Mem_id) REFERENCES Membership(Mem_id)
+);
+
+
+CREATE TABLE Box (
+    B_id INT PRIMARY KEY AUTO_INCREMENT,
+    Batch_name VARCHAR(100),
+    Manfac_date DATE NOT NULL,
+    Exp_date DATE NOT NULL,
+    Number_of_strip INT NOT NULL,
+    Number_of_unit_in_strip INT NOT NULL,
+    Unit_price DECIMAL(10,2) NOT NULL,
+    Status VARCHAR(30) NOT NULL,
+    Storage_location VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE Medicine (
+    Med_name VARCHAR(100) PRIMARY KEY,
+    B_id INT NOT NULL,
+    Generic_name VARCHAR(100) NOT NULL,
+    Brand_name VARCHAR(100) NOT NULL,
+    Category VARCHAR(50) NOT NULL,
+    Mg VARCHAR(20) NOT NULL,
+    prescription_required VARCHAR(3) DEFAULT 'No!',
+    FOREIGN KEY (B_id) REFERENCES Box(B_id)
+);
+
+
+CREATE TABLE Suppliers (
+    Sup_id INT PRIMARY KEY AUTO_INCREMENT,
+    Sup_Name VARCHAR(100),
+    Ph_num VARCHAR(20),
+    Email VARCHAR(100),
+    License_num VARCHAR(50),
+    Com_name VARCHAR(100),
+    Office_address VARCHAR(200),
+    Website VARCHAR(100),
+    Bank_account VARCHAR(50),
+    Last_payment DATE,
+    Total_payment DECIMAL(10,2)
+);
+
+
+CREATE TABLE Supplias (
+    Medicine_Name VARCHAR(100),
+    Sup_id INT,
+    PRIMARY KEY (Medicine_Name, Sup_id),
+    FOREIGN KEY (Medicine_Name) REFERENCES Medicine(Med_name),
+    FOREIGN KEY (Sup_id) REFERENCES Suppliers(Sup_id)
+);
+
+CREATE TABLE Products (
+    Product_id INT PRIMARY KEY,
+    Products_name VARCHAR(100) NOT NULL,
+    description VARCHAR(1000) NOT NULL,
+    Price DECIMAL(10,2) NOT NULL,
+    Barcode VARCHAR(50)
+);
+
+CREATE TABLE Supplies (
+    Sup_id INT,
+    Product_id INT,
+    PRIMARY KEY (Sup_id, Product_id),
+    FOREIGN KEY (Sup_id) REFERENCES Suppliers(Sup_id),
+    FOREIGN KEY (Product_id) REFERENCES Products(Product_id)
+);
+
+
+CREATE TABLE Buy (
+    Buy_id INT PRIMARY KEY,
+    Employee_id INT,
+    Item_id INT,                 
+    Item_type ENUM('Medicine','Product') NOT NULL, 
+    Cus_id INT,
+    Purchase_date DATE NOT NULL,
+    Quantity INT NOT NULL,
+    FOREIGN KEY (Employee_id) REFERENCES Employee(Employee_id),
+    FOREIGN KEY (Cus_id) REFERENCES Customer(Cus_id)
+);
+
+
+
+CREATE TABLE Payment (
+    Pay_id INT PRIMARY KEY,
+    Cus_id INT,
+    Pay_date DATE,
+    Pay_amount DECIMAL(10,2),
+    Pay_method VARCHAR(50),
+    Transaction_id VARCHAR(50),
+    Pay_status VARCHAR(30),
+    FOREIGN KEY (Cus_id) REFERENCES Customer(Cus_id)
+);
+ 
+
+CREATE TABLE Discount (
+    Dis_id INT PRIMARY KEY,
+    Dis_name VARCHAR(100),
+    Fixed_Amount DECIMAL(10,2),
+    Buy_one_Get_one BOOLEAN,
+    Dis_Value DECIMAL(10,2),
+    Applicable_on VARCHAR(100),
+    Start_date DATE,
+    End_date DATE,
+    Minimum_purchase_amount DECIMAL(10,2),
+    Status VARCHAR(30),
+     Remarks VARCHAR(1000)
+);
+
+
+CREATE TABLE Branch_Medicine_Stock (
+    Stock_id INT PRIMARY KEY AUTO_INCREMENT,
+    Branch_id INT,
+    B_id INT,  -- Refers to Box
+    Quantity INT,
+    FOREIGN KEY (Branch_id) REFERENCES Branch(Branch_id),
+    FOREIGN KEY (B_id) REFERENCES Box(B_id)
+);
+
+CREATE TABLE Branch_Product_Stock (
+    Stock_id INT PRIMARY KEY AUTO_INCREMENT,
+    Branch_id INT,
+    Product_id INT,
+    Quantity INT,
+    FOREIGN KEY (Branch_id) REFERENCES Branch(Branch_id),
+    FOREIGN KEY (Product_id) REFERENCES Products(Product_id)
+);
+
+
+##Feature:
+DELIMITER $$
+
+CREATE TRIGGER update_customer_total
+AFTER INSERT ON Buy
+FOR EACH ROW
+BEGIN
+    DECLARE itemPrice DECIMAL(10,2);
+
+    -- Medicine হলে Medicine এর দাম নাও (Box table থেকে)
+    IF NEW.Item_type = 'Medicine' THEN
+        SELECT b.Unit_price INTO itemPrice
+        FROM Box b
+        JOIN Medicine m ON b.B_id = m.B_id
+        WHERE m.B_id = NEW.Item_id;
+    
+    -- Product হলে Product table থেকে দাম নাও
+    ELSEIF NEW.Item_type = 'Product' THEN
+        SELECT p.Price INTO itemPrice
+        FROM Products p
+        WHERE p.Product_id = NEW.Item_id;
+    END IF;
+
+    -- এখন Customer এর total purchase update করো
+    UPDATE Customer
+    SET Total_purchase = Total_purchase + (NEW.Quantity * itemPrice)
+    WHERE Cus_id = NEW.Cus_id;
+END$$
+
+DELIMITER ;
